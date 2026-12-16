@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOLO - المنيو</title>
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#fff8f0;color:#222;padding-bottom:30px}
+header{position:relative;height:260px;background:url('logo.jpg') center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;border-radius:0 0 26px 26px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.05) 60%)}
+header h1, header p{position:relative;z-index:2;margin:0}
+header h1{font-size:42px;letter-spacing:2px;cursor:pointer;color:#fff;text-shadow:2px 2px 0 #E31E24}
+header p{margin-top:5px;color:#fff;font-size:15px}
+.banner{position:relative;max-width:520px;margin:12px auto 0;padding:0 14px}
+.banner img{width:100%;height:190px;object-fit:cover;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+.banner-text{position:absolute;bottom:14px;right:28px;left:28px;background:rgba(0,0,0,.65);color:#fff;padding:10px 14px;border-radius:12px;text-align:center;font-weight:bold;font-size:15px}
+.container{padding:14px;max-width:520px;margin:auto}
+.search{width:100%;padding:13px;border:1.5px solid #eee;border-radius:14px;font-size:15px;outline:none;background:#fff}
+.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0}
+.tabs button{white-space:nowrap;padding:9px 18px;border-radius:20px;border:1.5px solid #E31E24;background:#fff;color:#E31E24;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#E31E24;color:#fff}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06);position:relative}
+.card img{width:100%;height:115px;object-fit:cover}
+.card-body{padding:10px}
+.card h3{margin:0;font-size:14px;line-height:1.3;min-height:36px}
+.card p{margin:4px 0;color:#777;font-size:11px;line-height:1.3;min-height:28px}
+.price{color:#E31E24;font-weight:bold;font-size:15px;white-space:nowrap}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.card-foot input{width:22px;height:22px;margin:0;accent-color:#E31E24}
+.badge{font-size:10px;background:#FFF3CD;color:#C80000;padding:3px 8px;border-radius:10px;font-weight:bold}
+.order{width:100%;padding:14px;border:none;border-radius:14px;background:#25D366;color:#fff;font-size:17px;font-weight:bold;cursor:pointer;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#fff;width:100%;max-width:440px;border-radius:20px;padding:18px;max-height:90vh;overflow:auto}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #eee;border-radius:12px;margin-top:8px;font-size:15px;outline:none}
+button.sec{background:#fff;color:#E31E24;border:1.5px solid #E31E24}
+.hidden{display:none!important}
+.item-admin{display:flex;justify-content:space-between;align-items:center;background:#f9f9f9;padding:10px;border-radius:12px;margin-bottom:8px}
+.item-admin button{width:auto;padding:6px 10px;font-size:13px;margin:0}
+.flex{display:flex;gap:8px}.flex button{flex:1}
+.type-btn{flex:1;padding:11px;border-radius:12px;border:1.5px solid #E31E24;font-weight:bold;cursor:pointer;font-size:14px}
+.type-btn.active{background:#E31E24;color:#fff}
+.type-btn.inactive{background:#fff;color:#E31E24}
+.watermark{position:fixed;bottom:10px;left:10px;z-index:50;pointer-events:none;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.75);padding:4px 8px 4px 4px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:.85}
+.watermark img{width:26px;height:26px;object-fit:contain;border-radius:50%}
+.watermark span{font-size:10px;font-weight:bold;color:#333;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="watermark">
+<img src="my-logo.png">
+<span>Eng-Mahmoud ©</span>
+</div>
+
+<header>
+<h1 id="shopName" onclick="secretTap()">MOLO</h1>
+<p>فراخ مقلية على أصولها 🍗</p>
+</header>
+
+<div class="banner">
+<img src="banner.jpg" onerror="this.style.display='none'">
+<div class="banner-text" id="bannerText">🔥 عرض اليوم - بروست + بطاطس + بيبسي</div>
+</div>
+
+<div id="tableBadge" style="display:none;max-width:520px;margin:10px auto 0;padding:10px;text-align:center;background:#FFF3CD;color:#C80000;font-weight:bold;border-radius:12px;margin-left:14px;margin-right:14px"></div>
+
+<div class="container">
+<input class="search" id="search" placeholder="🔍 دور على صنف..." oninput="render()">
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+
+<div style="background:#fff;border-radius:16px;padding:14px;box-shadow:0 3px 14px rgba(0,0,0,.06);margin-bottom:12px;margin-top:14px">
+<label style="font-weight:bold;font-size:15px">📍 انت هتطلب منين؟</label>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button id="btnDine" class="type-btn active" onclick="setOrderType('dine')">🍽️ في المطعم</button>
+<button id="btnDel" class="type-btn inactive" onclick="setOrderType('delivery')">🛵 دليفري</button>
+</div>
+<div id="tableInputBox" style="margin-top:12px">
+<label style="font-size:14px;color:#666">رقم الترابيزة:</label>
+<input id="tableInput" type="number" placeholder="اكتب رقم الترابيزة - مثلا: 5">
+</div>
+<div id="addressInputBox" style="margin-top:12px;display:none">
+<label style="font-size:14px;color:#666">عنوانك:</label>
+<input id="addressInput" type="text" placeholder="اكتب عنوانك بالتفصيل">
+<input id="phoneInput" type="tel" placeholder="رقم موبايلك">
+</div>
+</div>
+
+<button class="order" onclick="orderAll()">اطلب المختار على واتساب 🟢</button>
+
+<div style="text-align:center;margin-top:18px;padding:14px;background:#fff;border-radius:16px;box-shadow:0 3px 10px rgba(0,0,0,.05)">
+<img src="my-logo.png" style="width:90px;height:90px;object-fit:contain;border-radius:14px">
+<div style="font-weight:bold;font-size:16px;margin-top:6px;color:#222">Eng-Mahmoud Alaa</div>
+<div style="font-size:12px;color:#888">Software & Engineering Technology Solutions</div>
+<a href="https://wa.me/201159376063" style="display:inline-block;margin-top:8px;background:#25D366;color:#fff;padding:8px 18px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px">📞 اطلب منيو لمطعمك - 01159376063</a>
+</div>
+</div>
+
+<div id="qrModal" class="modal hidden"><div class="modal-box" style="text-align:center">
+<h3>📷 باركود MOLO للطباعة</h3>
+<img id="qrImg" style="width:220px;height:220px;border:1px solid #eee;border-radius:14px">
+<p id="qrLink" style="font-size:12px;color:#888;word-break:break-all"></p>
+<button class="order sec" onclick="downloadQR()">تحميل الباركود 🖨️</button>
+<button class="order" onclick="closeModal('qrModal')">اقفل</button>
+</div></div>
+
+<div id="loginModal" class="modal hidden"><div class="modal-box">
+<h3>🔐 دخول صاحب المطعم</h3>
+<input id="adminPass" type="password" placeholder="باسورد صاحب المطعم">
+<div class="flex"><button class="order" onclick="checkAdmin()">دخول</button><button class="order sec" onclick="closeModal('loginModal')">الغاء</button></div>
+</div></div>
+
+<div id="adminModal" class="modal hidden"><div class="modal-box">
+<h3>⚙️ لوحة صاحب المطعم</h3>
+<button class="order sec" onclick="showQR()">📷 عرض باركود ترابيزة للطباعة</button>
+<hr>
+<h4>📞 رقم الواتساب</h4>
+<input id="sPhone" placeholder="رقم الواتساب - مثال 201000000000">
+<button class="order" onclick="savePhone()">حفظ الرقم ✅</button>
+<hr>
+<h4>🔐 تغيير الباسورد</h4>
+<input id="sNewPass" type="password" placeholder="الباسورد الجديد">
+<button class="order" onclick="saveNewPass()">تغيير الباسورد ✅</button>
+<hr>
+<h4>➕ اضافة صنف جديد</h4>
+<input id="iName" placeholder="اسم الصنف">
+<input id="iPrice" type="number" placeholder="السعر">
+<label style="font-size:13px;color:#666">القسم:</label>
+<select id="iCatSelect" onchange="catChange()"><option value="">-- اختار قسم --</option></select>
+<input id="iCat" placeholder="او اكتب قسم جديد - مثلا: وجبات عائلية">
+<textarea id="iDesc" placeholder="وصف الصنف"></textarea>
+<label style="font-size:13px;color:#666">صورة الصنف:</label>
+<input id="iImg" type="file" accept="image/*">
+<input id="iImgUrl" placeholder="او لينك صورة">
+<input type="hidden" id="editId">
+<button class="order" onclick="saveItem()">حفظ الصنف 💾</button>
+<hr>
+<h4>📋 الأصناف والأقسام - تعديل سريع</h4>
+<div id="adminList"></div>
+<hr>
+<h4>🗂️ تعديل اسم قسم كامل</h4>
+<select id="oldCat"></select>
+<input id="newCat" placeholder="الاسم الجديد للقسم">
+<button class="order" onclick="renameCat()">تغيير اسم القسم ✏️</button>
+<div class="flex" style="margin-top:12px"><button class="order sec" onclick="closeModal('adminModal')">اقفل</button></div>
+</div></div>
+
+<script>
+const SHOP_NAME = "MOLO";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycby1n0zEfXqTiYt5YYgNW6SZkhtgFkTVISzCUnU0T1oWW_XUyeXU0faLF0nD3ilY_EbV/exec";
+const BANNER_TEXT = "🔥 عرض اليوم - بروست + بطاطس + بيبسي";
+let TABLE_NUM = new URLSearchParams(location.search).get('table') || "";
+let SHOP_PASS = "1234";
+let SHOP_PHONE = "201000000000";
+let data = { menu: [] };
+let active="الكل", selected=[], taps=0;
+let orderType = 'dine';
+async function loadFromSheet(){
+  try{
+    let res = await fetch(SHEET_URL);
+    let j = await res.json();
+    data.menu = j.menu.map(m=>({id:m.id, cat:m.cat, name:m.name, price:Number(m.price), desc:m.desc, img:m.img}));
+    if(j.settings && j.settings.phone) SHOP_PHONE = j.settings.phone;
+    if(j.settings && j.settings.pass) SHOP_PASS = j.settings.pass;
+  }catch(e){
+    data.menu = [
+      {id:1,cat:"وجبات بروست",name:"وجبة بروست 3 قطع",price:135,desc:"فراخ مقرمشة + بطاطس + تومية",img:"https://images.unsplash.com/photo-1562967914-608f82629710?w=600"},
+      {id:2,cat:"وجبات بروست",name:"وجبة بروست 6 قطع",price:240,desc:"فراخ مقرمشة + بطاطس + 2 تومية",img:"https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600"},
+      {id:3,cat:"ساندوتشات",name:"ساندوتش كرسبي",price:85,desc:"فراخ كرسبي + خس + صوص مولو",img:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600"},
+      {id:4,cat:"ساندوتشات",name:"ساندوتش زنجر",price:95,desc:"حار + جبنة + صوص حار",img:"https://images.unsplash.com/photo-1610614819513-58e34989848b?w=600"},
+      {id:5,cat:"ستربس",name:"ستربس 5 قطع",price:110,desc:"شرائح فراخ مقرمشة + صوص",img:"https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600"},
+      {id:6,cat:"اضافات",name:"بطاطس مقلية",price:35,desc:"بطاطس مقرمشة",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600"},
+      {id:7,cat:"مشروبات",name:"بيبسي",price:20,desc:"كانز ساقع",img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=600"},
+      {id:8,cat:"مشروبات",name:"عصير برتقال",price:30,desc:"فريش",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600"},
+    ];
+  }
+  render();
+  if(TABLE_NUM){
+    let inp = document.getElementById('tableInput');
+    if(inp){ inp.value = TABLE_NUM; inp.readOnly = true; inp.style.background = '#f0f0f0'; }
+  }
+}
+function render(){
+  document.getElementById('shopName').innerText = SHOP_NAME;
+  document.getElementById('bannerText').innerText = BANNER_TEXT;
+  let tableDiv = document.getElementById('tableBadge');
+  if(TABLE_NUM){ tableDiv.style.display='block'; tableDiv.innerText = "📍 انت قاعد على ترابيزة رقم " + TABLE_NUM; } else { tableDiv.style.display='none'; }
+  let q=document.getElementById('search').value.toLowerCase();
+  let cats=["الكل",...new Set(data.menu.map(m=>m.cat))];
+  document.getElementById('tabs').innerHTML=cats.map(c=>`<button class="${c==active?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+  let f=data.menu.filter(m=>(active=="الكل"||m.cat==active)&&(m.name.includes(q)||m.desc.includes(q)));
+  document.getElementById('list').innerHTML=f.map(m=>`<div class="card"><img src="${m.img}"><div class="card-body"><h3>${m.name}</h3><p>${m.desc}</p><span class="badge">${m.cat}</span><div class="card-foot"><div class="price">${m.price} ج</div><input type="checkbox" onchange="toggle(${m.id},this.checked)"></div></div></div>`).join('');
+}
+function setCat(c){active=c;render()}
+function toggle(id,on){if(on)selected.push(id);else selected=selected.filter(x=>x!==id)}
+function setOrderType(type){
+  orderType = type;
+  document.getElementById('btnDine').className = 'type-btn ' + (type=='dine' ? 'active' : 'inactive');
+  document.getElementById('btnDel').className = 'type-btn ' + (type=='delivery' ? 'active' : 'inactive');
+  document.getElementById('tableInputBox').style.display = type=='dine' ? 'block' : 'none';
+  document.getElementById('addressInputBox').style.display = type=='delivery' ? 'block' : 'none';
+}
+function orderAll(){
+  if(!selected.length){alert('اختار صنف واحد على الأقل');return}
+  let tableFromUrl = new URLSearchParams(location.search).get('table');
+  let tableNum = document.getElementById('tableInput') ? document.getElementById('tableInput').value.trim() : "";
+  if(tableFromUrl) tableNum = tableFromUrl;
+  if(orderType=='dine' && !tableNum){ alert('اكتب رقم الترابيزة الأول 📍'); document.getElementById('tableInput').focus(); return; }
+  if(orderType=='delivery'){
+    let addr = document.getElementById('addressInput').value.trim();
+    if(!addr){ alert('اكتب عنوانك الأول 🛵'); return; }
+  }
+  let t="اهلا "+SHOP_NAME+" عايز اطلب:%0A";
+  if(orderType=='dine') t += "📍 رقم الترابيزة: " + tableNum + "%0A";
+  if(orderType=='delivery'){
+    t += "🛵 نوع الطلب: دليفري%0A";
+    t += "🏠 العنوان: " + document.getElementById('addressInput').value + "%0A";
+    t += "📞 موبايل الزبون: " + document.getElementById('phoneInput').value + "%0A";
+  }
+  selected.forEach(id=>{let m=data.menu.find(x=>x.id==id);t+=`- ${m.name} - ${m.price} ج%0A`});
+  window.open("https://wa.me/"+SHOP_PHONE+"?text="+t);
+}
+function secretTap(){taps++; if(taps>=5){taps=0; document.getElementById('loginModal').classList.remove('hidden');} setTimeout(()=>taps=0,2000);}
+if(location.search.includes('admin')){ setTimeout(()=>document.getElementById('loginModal').classList.remove('hidden'),500); }
+function showQR(){
+  closeModal('adminModal');
+  let table = prompt('عايز باركود ترابيزة رقم كام؟ اكتب الرقم - مثلا 5', '1');
+  if(!table) return;
+  let base = location.href.split('?')[0];
+  let url = base + "?table=" + table;
+  document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=10&data=" + encodeURIComponent(url);
+  document.getElementById('qrLink').innerText = "ترابيزة " + table + " - " + url;
+  document.getElementById('qrModal').classList.remove('hidden');
+}
+function downloadQR(){
+  let img=document.getElementById('qrImg');
+  fetch(img.src).then(r=>r.blob()).then(b=>{
+    let a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='MOLO-table-qr.png'; a.click();
+  }).catch(()=>window.open(img.src,'_blank'));
+}
+function closeModal(id){document.getElementById(id).classList.add('hidden'); if(id=='qrModal' && document.getElementById('adminPass').value==SHOP_PASS){document.getElementById('adminModal').classList.remove('hidden');}}
+function checkAdmin(){if(document.getElementById('adminPass').value==SHOP_PASS){closeModal('loginModal');openAdmin()}else alert('الباسورد غلط')}
+function openAdmin(){
+  document.getElementById('sPhone').value=SHOP_PHONE;
+  let cats=[...new Set(data.menu.map(m=>m.cat))];
+  document.getElementById('iCatSelect').innerHTML='<option value="">-- اختار قسم --</option>'+cats.map(c=>`<option>${c}</option>`).join('');
+  document.getElementById('oldCat').innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+  renderAdminList();document.getElementById('adminModal').classList.remove('hidden');
+}
+function catChange(){let v=document.getElementById('iCatSelect').value; if(v) document.getElementById('iCat').value=v;}
+function savePhone(){SHOP_PHONE=document.getElementById('sPhone').value||SHOP_PHONE; alert('رقم الواتساب اتغير - غيره في ورقة Settings في الشيت عشان يثبت ✅');}
+function saveNewPass(){let np=document.getElementById('sNewPass').value.trim(); if(!np){alert('اكتب الباسورد الجديد');return} SHOP_PASS=np; alert('الباسورد اتغير - غيره في ورقة Settings في الشيت عشان يثبت ✅');}
+function renderAdminList(){document.getElementById('adminList').innerHTML=data.menu.map(m=>`<div class="item-admin"><div><b>${m.name}</b><br><small><input value="${m.cat}" id="c-${m.id}" style="width:110px;padding:4px;display:inline"> - <input value="${m.price}" type="number" id="p-${m.id}" style="width:65px;padding:4px;display:inline"> ج</small></div><div style="display:flex;gap:5px"><button onclick="quickSave(${m.id})">حفظ</button><button onclick="editItem(${m.id})" style="background:#E31E24;color:#fff">تعديل</button><button onclick="delItem(${m.id})" style="background:#ff4444;color:#fff">حذف</button></div></div>`).join('')}
+async function postToSheet(payload){ await fetch(SHEET_URL, {method:'POST', body: JSON.stringify(payload)}); }
+async function quickSave(id){
+  let m=data.menu.find(x=>x.id==id);
+  m.price=parseInt(document.getElementById('p-'+id).value);
+  m.cat=document.getElementById('c-'+id).value;
+  await postToSheet({action:"update", ...m});
+  render(); renderAdminList(); alert('اتحفظ في الشيت ✅');
+}
+async function delItem(id){
+  if(!confirm('تحذف الصنف ده؟')) return;
+  await postToSheet({action:"delete", id:id});
+  data.menu=data.menu.filter(x=>x.id!==id); render(); openAdmin();
+}
+async function saveItem(){
+  let name=document.getElementById('iName').value.trim();
+  let price=parseInt(document.getElementById('iPrice').value);
+  let cat=document.getElementById('iCat').value.trim()||"عام";
+  if(!name||!price){alert('اكتب الاسم والسعر');return}
+  let file=document.getElementById('iImg').files[0];
+  let imgUrl=document.getElementById('iImgUrl').value.trim();
+  let done=async(img)=>{
+    let editId=document.getElementById('editId').value;
+    if(editId){
+      let m=data.menu.find(x=>x.id==editId);
+      m.name=name; m.price=price; m.cat=cat; m.desc=document.getElementById('iDesc').value; if(img) m.img=img;
+      await postToSheet({action:"update", ...m});
+    }else{
+      let newItem={id:Date.now(), cat, name, price, desc:document.getElementById('iDesc').value, img:img||"https://via.placeholder.com/600?text="+encodeURIComponent(name)};
+      await postToSheet({action:"add", ...newItem});
+      data.menu.push(newItem);
+    }
+    document.getElementById('editId').value=''; document.getElementById('iName').value=''; document.getElementById('iPrice').value=''; document.getElementById('iImg').value='';
+    render(); openAdmin(); alert('اتحفظ في الشيت ✅');
+  };
+  if(file){let r=new FileReader(); r.onload=e=>done(e.target.result); r.readAsDataURL(file)} else done(imgUrl);
+}
+function renameCat(){
+  let oldC=document.getElementById('oldCat').value;
+  let newC=document.getElementById('newCat').value.trim();
+  if(!newC){alert('اكتب الاسم الجديد');return}
+  data.menu.forEach(async m=>{ if(m.cat==oldC){ m.cat=newC; await postToSheet({action:"update", ...m}); } });
+  render(); openAdmin(); alert('اسم القسم اتغير ✅');
+}
+loadFromSheet();
+</script>
+</body>
+</html>
